@@ -1,0 +1,185 @@
+/* Page-based editor styles */
+.page-editor-container {
+  background-color: #f5f5f5;
+  min-height: 100vh;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.page-editor-content {
+  width: 100%;
+  max-width: 1200px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+
+.page {
+  width: 8.5in;
+  min-height: 11in;
+  background: white;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  margin: 0 auto 20px auto;
+  padding: 1in;
+  box-sizing: border-box;
+  position: relative;
+  page-break-after: always;
+  display: flex;
+  flex-direction: column;
+}
+
+.page:last-child {
+  margin-bottom: 0;
+}
+
+.page-content {
+  flex: 1;
+  min-height: 9in; /* 11in - 2in padding */
+  position: relative;
+}
+
+.page-number {
+  position: absolute;
+  bottom: 0.5in;
+  right: 0.5in;
+  font-size: 12px;
+  color: #666;
+  user-select: none;
+}
+
+.page-break-indicator {
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(to right, transparent, #ccc 20%, #ccc 80%, transparent);
+  margin: 10px 0;
+  position: relative;
+}
+
+.page-break-indicator::after {
+  content: "Page Break";
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #f5f5f5;
+  padding: 0 10px;
+  font-size: 10px;
+  color: #666;
+}
+
+/* Responsive design */
+@media (max-width: 1024px) {
+  .page {
+    width: 95vw;
+    max-width: 8.5in;
+    padding: 0.5in;
+  }
+  
+  .page-content {
+    min-height: calc(95vw * 11/8.5 - 1in);
+  }
+}
+
+@media (max-width: 768px) {
+  .page-editor-container {
+    padding: 10px;
+  }
+  
+  .page {
+    width: 100vw;
+    max-width: none;
+    margin: 0 0 10px 0;
+    padding: 0.25in;
+    box-shadow: none;
+    border: 1px solid #ddd;
+  }
+  
+  .page-content {
+    min-height: auto;
+  }
+}
+
+/* Print styles */
+@media print {
+  .page-editor-container {
+    background: white;
+    padding: 0;
+  }
+  
+  .page {
+    width: 8.5in;
+    height: 11in;
+    margin: 0;
+    padding: 1in;
+    box-shadow: none;
+    page-break-after: always;
+  }
+  
+  .page:last-child {
+    page-break-after: auto;
+  }
+  
+  .page-number {
+    display: block;
+  }
+  
+  .page-break-indicator {
+    display: none;
+  }
+}
+
+/* Enhanced content preservation styles */
+.page-content * {
+  color: inherit !important;
+  font-family: inherit !important;
+  font-size: inherit !important;
+  font-weight: inherit !important;
+  font-style: inherit !important;
+  text-decoration: inherit !important;
+  background-color: inherit !important;
+  margin: inherit !important;
+  padding: inherit !important;
+  line-height: inherit !important;
+  text-align: inherit !important;
+}
+
+.page-content [style] {
+  all: revert !important;
+}
+
+.page-content img {
+  max-width: 100% !important;
+  height: auto !important;
+  display: block !important;
+  margin: inherit !important;
+}
+
+.page-content table {
+  border-collapse: collapse !important;
+  width: 100% !important;
+  margin: inherit !important;
+}
+
+.page-content td,
+.page-content th {
+  border: inherit !important;
+  padding: inherit !important;
+  text-align: inherit !important;
+  vertical-align: inherit !important;
+}
+
+/* Preserve Word-specific formatting */
+.page-content .imported-content * {
+  color: revert-layer !important;
+  font-family: revert-layer !important;
+  font-size: revert-layer !important;
+  font-weight: revert-layer !important;
+  background-color: revert-layer !important;
+  text-align: revert-layer !important;
+  margin: revert-layer !important;
+  padding: revert-layer !important;
+  line-height: revert-layer !important;
+}

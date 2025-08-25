@@ -10,6 +10,80 @@
     background-color: "inherit"
   }
 
+/* Page-based editor enhancements */
+.imported-content * {
+  color: inherit !important;
+  font-family: inherit !important;
+  font-size: inherit !important;
+  font-weight: inherit !important;
+  font-style: inherit !important;
+  text-decoration: inherit !important;
+  background-color: inherit !important;
+  margin: inherit !important;
+  padding: inherit !important;
+  line-height: inherit !important;
+  text-align: inherit !important;
+}
+
+.imported-content [style] {
+  all: revert !important;
+}
+
+/* Ensure proper spacing for imported content */
+.imported-content p {
+  margin: 0 0 16px 0;
+}
+
+.imported-content h1,
+.imported-content h2,
+.imported-content h3,
+.imported-content h4,
+.imported-content h5,
+.imported-content h6 {
+  margin: 24px 0 16px 0;
+  font-weight: bold;
+}
+
+.imported-content ul,
+.imported-content ol {
+  margin: 16px 0;
+  padding-left: 40px;
+}
+
+.imported-content li {
+  margin-bottom: 4px;
+}
+
+.imported-content table {
+  margin: 16px 0;
+  border-collapse: collapse;
+  width: 100%;
+}
+
+.imported-content td,
+.imported-content th {
+  border: 1px solid #000;
+  padding: 8px;
+  text-align: left;
+  vertical-align: top;
+}
+
+.imported-content img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+  margin: 16px 0;
+}
+
+.imported-content blockquote {
+  margin: 16px 0;
+  margin-left: 40px;
+  padding-left: 16px;
+  border-left: 4px solid #ccc;
+  font-style: italic;
+  color: #666;
+}
+
 .editor-text-italic {
   font-style: italic;
 }

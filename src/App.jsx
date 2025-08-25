@@ -16,14 +16,14 @@ function App() {
       <CssBaseline />
       <Grid
         container
-        sx={{ minHeight: "250vh" }}
+        sx={{ minHeight: "100vh", background: "#f5f5f5" }}
         flexDirection="column"
         alignItems="center"
       >
         <Grid sx={{ my: 4 }}>
           <Typography variant="h4">Lexical Editor</Typography>
         </Grid>
-        <Grid sx={{ width: 750, overflow: "hidden" }}>
+        <Grid sx={{ width: "100%", maxWidth: "1200px", overflow: "visible" }}>
           <LexicalEditorWrapper />
         </Grid>
       </Grid>

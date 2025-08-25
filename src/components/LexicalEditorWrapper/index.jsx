@@ -15,6 +15,8 @@ import { LinkPlugin } from "@lexical/react/LexicalLinkPlugin";
 import ImagesPlugin from "../CustomPlugins/ImagePlugin";
 import FloatingTextFormatToolbarPlugin from "../CustomPlugins/FloatingTextFormatPlugin";
 import { LexicalErrorBoundary } from "@lexical/react/LexicalErrorBoundary";
+import PageEditor from "../PageEditor/PageEditor";
+import PaginationPlugin from "../CustomPlugins/PaginationPlugin";
 import {
   Document,
   Packer,
@@ -44,6 +46,8 @@ import TableResizePlugin from "../CustomPlugins/TableResizePlugin";
 import TableActionMenuPlugin from "../CustomPlugins/TableActionMenuPlugin";
 
 function LexicalEditorWrapper(props) {
+  const [pageCount, setPageCount] = useState(1);
+  
   // Function to handle DOCX download
   const handleDownloadDocx = async (editor) => {
     const editorState = editor.getEditorState();
@@ -1020,23 +1024,25 @@ function LexicalEditorWrapper(props) {
     <LexicalComposer initialConfig={lexicalEditorConfig}>
       <LexicalEditorTopBar onDownloadDocx={handleDownloadDocx} />
       <Divider />
-      <Box sx={{ position: "relative", background: "white" }}>
-        <RichTextPlugin
-          contentEditable={<MuiContentEditable />}
-          placeholder={<Box sx={placeHolderSx}>Enter some text...</Box>}
-          ErrorBoundary={LexicalErrorBoundary}
-        />
-        <HistoryPlugin />
-
-        <ListPlugin />
-        <LinkPlugin />
-        <ImagesPlugin captionsEnabled={false} />
-        <FloatingTextFormatToolbarPlugin />
-        <TablePlugin />
-        <TableResizePlugin />
-        <TableActionMenuPlugin />
-        <MyCustomAutoFocusPlugin />
-      </Box>
+      <PageEditor showPageNumbers={true}>
+        <Box sx={{ position: "relative", background: "transparent", height: "100%" }}>
+          <RichTextPlugin
+            contentEditable={<MuiContentEditable />}
+            placeholder={<Box sx={placeHolderSx}>Enter some text...</Box>}
+            ErrorBoundary={LexicalErrorBoundary}
+          />
+          <HistoryPlugin />
+          <PaginationPlugin onPageChange={setPageCount} />
+          <ListPlugin />
+          <LinkPlugin />
+          <ImagesPlugin captionsEnabled={false} />
+          <FloatingTextFormatToolbarPlugin />
+          <TablePlugin />
+          <TableResizePlugin />
+          <TableActionMenuPlugin />
+          <MyCustomAutoFocusPlugin />
+        </Box>
+      </PageEditor>
     </LexicalComposer>
   );
 }
